@@ -1,4 +1,4 @@
-import { getDbConnection } from "./dbConnection";
+import { getDbConnection } from "./dbConnection.ts";
 
 export const verifyUser = async (username: string, password: string) => {
     const db = getDbConnection();

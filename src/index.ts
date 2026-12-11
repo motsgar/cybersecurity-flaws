@@ -1,8 +1,5 @@
-import dotenv from 'dotenv';
-import { connectToDB, initializeSessionStore } from './dbConnection';
-import { startHttpServer } from './server';
-
-dotenv.config();
+import { connectToDB, initializeSessionStore } from './dbConnection.ts';
+import { startHttpServer } from './server.ts';
 
 // -------- parse environment variables --------
 const port = parseInt(process.env.PORT || '3000', 10);
@@ -17,6 +14,12 @@ const sessionSecret = process.env.SESSION_SECRET;
 if (!sessionSecret) {
 	throw new Error('SESSION_SECRET environment variable is not set');
 }
+const serveFrontendRaw = (process.env.SERVE_FRONTEND ?? 'false').toLowerCase();
+if (!(serveFrontendRaw === 'true' || serveFrontendRaw === 'false')) {
+	throw new Error('SERVE_FRONTEND environment variable invalid')
+}
+const serveFrontend = serveFrontendRaw === 'true';
+
 
 // -------- start the application --------
 const start = async () => {
@@ -26,8 +29,12 @@ const start = async () => {
 	const sessionStore = await initializeSessionStore()
 	console.log('session store initialized');
 
-	await startHttpServer(port, sessionStore, sessionSecret)
-	console.log(`backend http server is running at: http://localhost:${port}`);
+	await startHttpServer(port, sessionStore, sessionSecret, serveFrontend)
+	if (serveFrontend) {
+		console.log(`prod http server is running at: http://localhost:${port}`)
+	} else {
+		console.log(`backend http server is running at: http://localhost:${port}`);
+	}
 };
 
 start()

@@ -17,9 +17,6 @@
 		"strict": true,
 		"noUnusedLocals": true,
 		"noUnusedParameters": true,
-		"noFallthroughCasesInSwitch": true,
-
-		/* Additional */
-		"typeRoots": ["../node_modules/telegram-webapps-types-new"]
+		"noFallthroughCasesInSwitch": true
 	}
 }

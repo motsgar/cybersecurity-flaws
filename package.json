@@ -4,31 +4,54 @@
 	"description": "",
 	"main": "src/app.js",
 	"scripts": {
-		"dev": "concurrently -n tsx,vite 'npm run dev:tsx' 'npm run dev:vite'",
-		"dev:vite": "vite web",
-		"dev:tsx": "tsx src/index.ts",
-		"start": "node dist/index.js",
-		"db:init": "node ./dbInit.js"
+		"dev": "concurrently -n backend,frontend 'npm run dev:backend' 'npm run dev:frontend'",
+		"dev:frontend": "vite web",
+		"dev:backend": "node --env-file-if-exists=.env src/index.ts",
+		"db:init": "node --env-file-if-exists=.env ./dbInit.ts",
+		"build": "vite build web --outDir ../webdist --emptyOutDir",
+		"prod": "PORT=5000 SERVE_FRONTEND=true node --env-file-if-exists=.env src/index.ts"
+	},
+	"engines": {
+		"node": ">=26"
+	},
+	"devEngines": {
+		"runtime": {
+			"name": "node",
+			"version": ">=26",
+			"onFail": "warn"
+		},
+		"packageManager": {
+			"name": "npm",
+			"version": ">=11",
+			"onFail": "warn"
+		}
 	},
 	"type": "module",
 	"author": "",
 	"license": "ISC",
 	"dependencies": {
-		"@types/express": "^5.0.0",
-		"@types/express-session": "^1.18.1",
-		"dotenv": "^16.4.5",
-		"express": "^4.21.1",
+		"express": "^5.3.0",
 		"express-mysql-session": "^3.0.3",
 		"express-session": "^1.18.1",
-		"mysql2": "^3.11.5"
+		"mysql2": "^3.23.1"
 	},
 	"devDependencies": {
-		"@tsconfig/node20": "^20.1.4",
 		"@types/express-mysql-session": "^3.0.6",
-		"concurrently": "^9.1.0",
-		"esbuild": "^0.24.0",
+		"@types/express": "^5.0.0",
+		"@types/express-session": "^1.18.1",
+		"concurrently": "^10.1.0",
+		"esbuild": "^0.28.2",
 		"tsx": "^4.19.2",
-		"typescript": "^5.7.2",
-		"vite": "^6.0.1"
+		"typescript": "^7.0.2",
+		"vite": "^8.4.2"
+	},
+	"overrides": {
+		"mysql2": "$mysql2"
+	},
+	"allowScripts": {
+		"esbuild@0.28.2": true
+	},
+	"imports": {
+		"#/*": "./src/*"
 	}
 }

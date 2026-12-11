@@ -1,21 +1,17 @@
 import { defineConfig } from 'vite';
+import { globSync } from 'node:fs';
+import path from 'node:path';
 
-// https://vitejs.dev/config/
+const viteRoot = import.meta.dirname;
+
 export default defineConfig({
-    server: {
-        port: 5000,
-        proxy: {
-            '/api': 'http://localhost:3000',
-        },
-    },
-    envDir: '../',
-    build: {
-        rollupOptions: {
-            input: {
-                main: './web/index.html',
-                login: './web/login.html',
-                register: './web/register.html',
-            },
-        },
-    },
+	server: {
+		port: 5000,
+		proxy: { '/api': 'http://localhost:3000' },
+	},
+	build: {
+		rolldownOptions: {
+			input: globSync('*.html', { cwd: viteRoot }).map((file) => path.resolve(viteRoot, file)),
+		},
+	},
 });

@@ -1,5 +1,5 @@
-import { RequestHandler, Router } from "express";
-import { createMessage, createUser, getMessages, verifyUser } from "./db";
+import { type RequestHandler, Router } from "express";
+import { createMessage, createUser, getMessages, verifyUser } from "./db.ts";
 
 export const loginRequired: RequestHandler = (req, res, next) => {
     if (!req.session.user) {

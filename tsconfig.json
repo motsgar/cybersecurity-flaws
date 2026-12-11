@@ -1,21 +1,13 @@
 {
-	"extends": "@tsconfig/node20/tsconfig.json",
 	"compilerOptions": {
-		"baseUrl": "src",
-		"outDir": "dist",
-		"noImplicitAny": true,
-		"experimentalDecorators": true,
-		"module": "ESNext",
-		"moduleResolution": "Bundler",
 		"target": "ESNext",
+		"module": "nodenext",
+		"erasableSyntaxOnly": true,
+		"verbatimModuleSyntax": true,
+		"rewriteRelativeImportExtensions": true,
+		"strict": true,
 		"noEmit": true,
-		"allowImportingTsExtensions": true,
-		"allowArbitraryExtensions": false,
-		"paths": {
-			// Using @/asdf instead of @asdf as the latter conflicts with npm scoped packages.
-			"@/*": ["*"] // This effectively makes @ a path alias for project src root.
-		}
+		"skipLibCheck": true
 	},
-	"include": ["**/*.ts", "**/*.js"],
-	"exclude": ["web"]
+	"include": ["src"]
 }

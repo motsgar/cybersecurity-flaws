@@ -1,7 +1,7 @@
 import MySQLStore from 'express-mysql-session';
-import * as session from 'express-session';
+import session from 'express-session';
 import mysql, { Connection } from 'mysql2/promise';
-import assert from 'assert';
+import assert from 'node:assert';
 
 const MySQLStoreClass = MySQLStore(session);
 
