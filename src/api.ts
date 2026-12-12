@@ -96,7 +96,3 @@ router.get('/isLogged', (req, res) => {
 });
 
 export default router;
-
-function assert(user: { username: string; userId: number; } | undefined, arg1: string) {
-    throw new Error("Function not implemented.");
-}
